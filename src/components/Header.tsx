@@ -20,7 +20,7 @@ export default function Header({ clinic }: { clinic: Clinic }) {
             height={288}
             priority
             unoptimized
-            className="h-7 w-auto sm:h-8"
+            className="h-[42px] w-auto sm:h-12"
           />
         </Link>
       </div>

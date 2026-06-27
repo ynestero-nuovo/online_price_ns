@@ -26,6 +26,8 @@ export type Clinic = {
   phoneHref: string;
   instagram: string;
   telegram: string;
+  /** online booking URL (e.g. ClinicCards) */
+  booking?: string;
   copyright: string;
 };
 

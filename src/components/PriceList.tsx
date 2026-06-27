@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import type { Category } from "@/lib/types";
 import CategoryCard from "@/components/CategoryCard";
 import { SearchIcon, CloseIcon } from "@/components/icons";
@@ -8,9 +9,10 @@ import { SearchIcon, CloseIcon } from "@/components/icons";
 type Props = {
   categories: Category[];
   currency: string;
+  notice?: ReactNode;
 };
 
-export default function PriceList({ categories, currency }: Props) {
+export default function PriceList({ categories, currency, notice }: Props) {
   const [query, setQuery] = useState("");
   const [openIds, setOpenIds] = useState<Set<string>>(
     () => new Set(categories.length > 0 ? [categories[0].id] : [])
@@ -90,6 +92,8 @@ export default function PriceList({ categories, currency }: Props) {
             : ""}
         </p>
       </div>
+
+      {notice}
 
       {visible.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-stone-300 bg-white/50 px-6 py-12 text-center">

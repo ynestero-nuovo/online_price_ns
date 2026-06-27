@@ -1,0 +1,20 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# On Render: New + -> Blueprint -> pick this repo. Render reads this file and
+# builds + runs the Next.js app automatically, redeploying on every push to main.
+services:
+  - type: web
+    name: nuovo-skin-price
+    runtime: node
+    region: frankfurt # closest Render region to Ukraine
+    plan: free # spins down when idle; switch to "starter" for always-on
+    branch: main
+    # --include=dev guarantees Tailwind/TypeScript (devDependencies) are present
+    # for the build even if NODE_ENV=production is set during install.
+    buildCommand: npm install --include=dev && npm run build
+    # `next start` binds to 0.0.0.0 and reads Render's $PORT automatically.
+    startCommand: npm run start
+    healthCheckPath: /price
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22.11.0"

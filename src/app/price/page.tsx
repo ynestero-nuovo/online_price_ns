@@ -4,6 +4,7 @@ import type { PriceData } from "@/lib/types";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PriceList from "@/components/PriceList";
+import PriceNotice from "@/components/PriceNotice";
 
 const data = pricesJson as PriceData;
 
@@ -46,7 +47,17 @@ export default function PricePage() {
             Класична, інʼєкційна та апаратна косметологія, дерматологія та догляд.
           </p>
         </div>
-        <PriceList categories={categories} currency={currency} />
+        <PriceList
+          categories={categories}
+          currency={currency}
+          notice={
+            <PriceNotice
+              bookingUrl={clinic.booking}
+              instagramUrl={clinic.instagram}
+              telegramUrl={clinic.telegram}
+            />
+          }
+        />
       </main>
       <Footer clinic={clinic} />
     </div>
